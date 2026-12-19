@@ -44,6 +44,11 @@ link "$repo/pacman/makepkg.conf" "$HOME/.config/pacman/makepkg.conf"
 link "$repo/micro/settings.json" "$HOME/.config/micro/settings.json"
 link "$repo/micro/colorschemes/cozy.micro" "$HOME/.config/micro/colorschemes/cozy.micro"
 
+# pipewire: keep apps with automatic gain control (Discord, calls) from pushing the
+# mic to 100%. File only: ~/.config/pipewire may hold other drop-ins
+link "$repo/pipewire/pipewire-pulse.conf.d/10-mic-agc.conf" \
+    "$HOME/.config/pipewire/pipewire-pulse.conf.d/10-mic-agc.conf"
+
 # vim: the vimrc and the colorscheme that uses the terminal palette
 link "$repo/vim/vimrc" "$HOME/.vimrc"
 link "$repo/vim/colors/cozy.vim" "$HOME/.vim/colors/cozy.vim"
