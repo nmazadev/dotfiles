@@ -241,6 +241,16 @@
 		"tooltip-format": "Notifications: click to toggle do not disturb"
 	},
 
+	// monitors: wofi menu for resolution, scale, position, mirroring and the laptop
+	// panel, per screen (hypr/scripts/monitors.sh); refreshed with signal 11
+	"custom/monitors": {
+		"exec": "~/.config/hypr/scripts/monitors.sh status",
+		"return-type": "json",
+		"interval": "once",
+		"signal": 11,
+		"on-click": "~/.config/hypr/scripts/monitors.sh"
+	},
+
 	// 2FA codes: tlock in a floating window (the tui-float rule in hypr/looks.lua)
 	"custom/tlock": {
 		"format": "󰯄",

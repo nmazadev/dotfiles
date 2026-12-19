@@ -41,6 +41,7 @@
            "bluetooth",
            "network",
            "battery",
+           "custom/monitors",
            "custom/tlock",
            "custom/ocr",
            "custom/notifications",

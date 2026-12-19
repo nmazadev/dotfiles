@@ -1,5 +1,6 @@
 local home = os.getenv("HOME") or ""
 local hotplug = home .. "/.config/hypr/scripts/monitor-hotplug.sh"
+local monitors = home .. "/.config/hypr/scripts/monitors.sh"
 
 hl.on("hyprland.start", function()
     -- Screen sharing: give systemd/D-Bus this session's environment, then restart the
@@ -29,3 +30,9 @@ end
 
 hl.on("monitor.added", on_monitor("added"))
 hl.on("monitor.removed", on_monitor("removed"))
+
+-- A config reload re-applies hypr/monitors.lua, which turns the laptop panel back
+-- on; monitors.sh turns it off again if a connected screen asks for that
+hl.on("config.reloaded", function()
+    hl.exec_cmd(monitors .. " apply")
+end)

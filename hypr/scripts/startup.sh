@@ -20,6 +20,10 @@ else
     "$HOME/.config/waybar/launch.sh"
 fi
 
+# Settings from the monitor menu that the config can't hold: the laptop panel off
+# while a screen that asks for it is connected
+"$HOME/.config/hypr/scripts/monitors.sh" apply
+
 # From now on monitor.added is a real hotplug: the event Hyprland sends for the
 # screens it starts with is ignored by monitor-hotplug.sh until this marker exists
 touch "$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/startup-done"

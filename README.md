@@ -95,7 +95,7 @@ It removes every link into this repo that `install.sh` made (putting back the `*
 `hyprland.lua` requires each file in order:
 
 - `vars.lua` terminal (`kitty`), file manager (`yazi`), launcher (`wofi --show drun`), main mod (`SUPER`)
-- `monitors.lua` laptop panel (eDP-1, native resolution at its highest refresh rate), plus a catch-all rule: any other monitor gets its best resolution at the highest refresh rate, placed to the right
+- `monitors.lua` laptop panel (eDP-1, native resolution at its highest refresh rate), plus a catch-all rule: any other monitor gets its own preferred mode, placed to the right. Then it loads the per-screen settings from the monitor menu (`~/.local/state/hypr/monitors.lua`)
 - `env.lua` cursor theme (`rose-pine-hyprcursor`, size 24) and `vim` as the default `EDITOR`/`VISUAL`, Wayland-first hints for Electron (`ELECTRON_OZONE_PLATFORM_HINT=auto`) and Qt (`QT_QPA_PLATFORM=wayland;xcb`)
 - `gpu.lua` automatic GPU setup, see [GPU notes](#-gpu-notes)
 - `autostart.lua` starts `awww-daemon`, `mako`, `power-watch.sh` (which runs `hypridle`), `media-inhibit.sh` and the polkit agent, and runs `startup.sh` (wallpaper, pywal colors, waybar), and handles monitor hotplug
@@ -107,7 +107,8 @@ It removes every link into this repo that `install.sh` made (putting back the `*
 - `scripts/wallpaper.sh` picks a wallpaper, recolors with pywal, restarts waybar and reloads mako. It only reads your images and writes a blurred copy for wlogout
 - `scripts/startup.sh` runs at login: restores the wallpaper and theme colors, then starts waybar
 - `scripts/gtk-theme.sh` writes the GTK3/GTK4 stylesheets from the current theme
-- `scripts/monitor-hotplug.sh` extends (never mirrors) new monitors, re-applies the wallpaper and relaunches waybar
+- `scripts/monitors.sh` the monitor menu (waybar monitor icon): per screen the resolution, scale, position, mirroring the laptop, turning it off, and turning the laptop panel off while it is connected. Changes apply right away; the ones that can leave a screen black (resolution, mirroring, turning a screen off) are undone after 15 s unless you pick Keep. Settings are remembered per screen model, whatever port it uses, in `~/.local/state/hypr/monitors.json`
+- `scripts/monitor-hotplug.sh` applies a new monitor's settings from the monitor menu (or extends it, never mirrors, if it has none), re-applies the wallpaper and relaunches waybar
 
 </details>
 
@@ -115,7 +116,7 @@ It removes every link into this repo that `install.sh` made (putting back the `*
 <summary><b>📊 Inside <code>waybar/</code></b></summary>
 
 On the left the system tray, folded behind a small arrow (click it to show the icons; right-click an icon for the app's menu, e.g. to quit Discord or Slack), then the workspaces (click one to switch; they use waybar's `ext/workspaces` module, since the Hyprland one sends a click command the Lua config rejects), then a Spotify now-playing pill (album cover, title, and previous / play-pause / next buttons, hidden while Spotify is closed; on each new song `hypr/scripts/media-cover.sh` fetches the art and shows a "now playing" notification with the big cover); the clock in the middle (long format with the day and month, click for the short one, hover for the calendar); on the right a hardware group
-(CPU, temperature, disk, memory), the keyboard layout (click to switch), audio, screen brightness (scroll to change), bluetooth, network, battery (click for the power profile picker: performance / balanced / power-saver; right-click cycles), a do-not-disturb bell (click it or `SUPER + N` to silence notifications), and an exit button.
+(CPU, temperature, disk, memory), the keyboard layout (click to switch), audio, screen brightness (scroll to change), bluetooth, network, battery (click for the power profile picker: performance / balanced / power-saver; right-click cycles), a monitor icon (click for the monitor menu, hover for each screen's mode and scale), a do-not-disturb bell (click it or `SUPER + N` to silence notifications), and an exit button.
 Clicks open TUIs in kitty: `btop` for the hardware modules, `wiremix` for audio, `bluetui` for bluetooth, `nmtui` for network.
 
 </details>
@@ -256,7 +257,9 @@ sudo systemctl disable lidm && sudo systemctl enable getty@tty1
 
 ## 🧸 Machine-specific bits
 
-`hypr/monitors.lua` picks each panel's native resolution at its highest refresh rate, so it works on different laptops as is. Pin a mode there (e.g. `"2560x1600@165"`) only if you want something else; an unsupported mode makes Hyprland warn and fall back to the preferred one.
+`hypr/monitors.lua` picks each panel's native resolution at its highest refresh rate, so it works on different laptops as is, and gives other monitors their preferred mode. To change a screen, use the monitor menu (waybar monitor icon) rather than editing the file: it saves per-screen settings outside the repo, in `~/.local/state/hypr/`.
+
+Samsung TVs only offer 4K at 60 Hz with *Input Signal Plus* on for their HDMI port (and their own Game Mode for low input lag); without it they prefer 4K at 30 Hz, and forcing 60 Hz leaves the screen black.
 
 ## 📚 References
 

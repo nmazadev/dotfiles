@@ -19,3 +19,8 @@ hl.monitor({
     position = "auto-right",
     scale = 1,
 })
+
+-- Per-screen settings picked in the monitor menu (scripts/monitors.sh, the waybar
+-- monitor icon). Machine-specific, so kept outside the repo; loaded last so they
+-- win over the rules above.
+pcall(dofile, (os.getenv("XDG_STATE_HOME") or ((os.getenv("HOME") or "") .. "/.local/state")) .. "/hypr/monitors.lua")

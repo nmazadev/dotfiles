@@ -14,19 +14,19 @@ relaunch_waybar() {
     "$HOME/.config/waybar/launch.sh" >/dev/null 2>&1 &
 }
 
+monitors="$HOME/.config/hypr/scripts/monitors.sh"
+
 if [ "$event" = "removed" ]; then
+    # the laptop panel comes back if the screen that turned it off was unplugged
+    "$monitors" apply
     relaunch_waybar
     exit 0
 fi
 
-# Never mirror: extend the desktop to the right instead
-if [ -n "$name" ]; then
-    mirror=$(hyprctl monitors -j | jq -r --arg n "$name" '.[] | select(.name == $n) | .mirrorOf')
-    if [ -n "$mirror" ] && [ "$mirror" != "none" ]; then
-        # the Lua config rejects "hyprctl keyword", so set the rule through eval
-        hyprctl eval "hl.monitor({ output = \"$name\", mode = \"preferred\", position = \"auto-right\", scale = 1 })"
-    fi
-fi
+# The screen's settings from the monitor menu, if any; otherwise never mirror,
+# extend the desktop to the right instead. Also turns the laptop panel off if
+# this screen asks for it.
+"$monitors" apply "$name"
 
 # awww only draws on outputs it was told about: apply the current wallpaper
 wp=$(cat "$HOME/wallpapers/current_wallpaper" 2>/dev/null)
@@ -39,4 +39,5 @@ if [ -f "$wp" ]; then
 fi
 
 relaunch_waybar
-notify-send "Monitor connected" "${name:-new output}"
+# the laptop panel coming back on (monitor menu) is not news
+[[ $name == eDP* ]] || notify-send "Monitor connected" "${name:-new output}"
