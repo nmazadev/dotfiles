@@ -28,6 +28,7 @@ plugins=(
 CASE_SENSITIVE="true"
 ENABLE_CORRECTION="true"
 source $ZSH/oh-my-zsh.sh
+[ -f /usr/share/nvm/init-nvm.sh ] && source /usr/share/nvm/init-nvm.sh
 
 # -- pywal --
 [ -f ~/.cache/wal/colors-tty.sh ] && source ~/.cache/wal/colors-tty.sh
