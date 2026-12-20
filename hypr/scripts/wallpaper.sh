@@ -40,6 +40,7 @@ fi
 if [ "$theme" = "pywal" ]; then
     wal -n -q -i "$wallpaper"
     "$HOME/.config/hypr/scripts/gtk-theme.sh"
+    pkill -USR1 -x kitty 2>/dev/null   # split borders and tabs (see theme.sh)
 else
     "$HOME/.config/hypr/scripts/theme.sh" "$theme" --no-reload
 fi

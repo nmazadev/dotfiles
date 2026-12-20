@@ -59,6 +59,9 @@ if [ -n "$tlock_theme" ]; then
 fi
 "$HOME/.config/hypr/scripts/gtk-theme.sh"
 "$HOME/.config/hypr/scripts/vt-palette.sh"   # login screen colours, used at the next lidm start
+# open kitty windows reload their config: wal only sends them the 16 colours, not the
+# split borders and tabs (colors-kitty-ui.conf)
+pkill -USR1 -x kitty 2>/dev/null
 
 # --no-reload is for callers that restart waybar and mako themselves
 [[ " $* " == *" --no-reload "* ]] && exit 0

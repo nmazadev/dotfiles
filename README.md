@@ -74,7 +74,7 @@ It removes every link into this repo that `install.sh` made (putting back the `*
 | --- | --- |
 | `hypr/` | Hyprland, written in Lua and split by concern |
 | `waybar/` | the top bar, `launch.sh` restarts it |
-| `kitty/` | terminal, JetBrains Mono 12 pt |
+| `kitty/` | terminal, JetBrains Mono; splits get an accent outline on the focused one and tabs are rounded pills, both in the theme colors |
 | `wofi/` | the `SUPER + A` app launcher: config and a theme-aware style |
 | `xdg-terminals.list` | makes `xdg-terminal-exec` (used by wofi/GTK for terminal apps like btop) open them in kitty instead of xterm |
 | `zsh/` | `zshrc`: oh-my-zsh (robbyrussell, autosuggestions, fast-syntax-highlighting), zoxide as `cd`, pywal colors, git aliases, `EDITOR=vim` |
@@ -87,7 +87,7 @@ It removes every link into this repo that `install.sh` made (putting back the `*
 | `gtk-3.0/`, `gtk-4.0/` | GTK settings and extra styling for pavucontrol, blueman and other GTK apps |
 | `mako/` | notification daemon, colored by pywal |
 | `wallpapers/` | the default wallpaper, copied into `~/wallpapers` by `install-services.sh` |
-| `wal/` | `colorschemes/` (the fixed palettes) and `templates/` (pywal templates, so far the mako colors) |
+| `wal/` | `colorschemes/` (the fixed palettes) and `templates/` (pywal templates: mako, waybar, wlogout, GTK, btop, kitty's split borders and tabs, ...) |
 | `bin/` | helper scripts, linked into `~/.local/bin` |
 
 <details>
