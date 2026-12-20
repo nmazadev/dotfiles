@@ -48,6 +48,9 @@ link "$repo/micro/colorschemes/cozy.micro" "$HOME/.config/micro/colorschemes/coz
 # mic to 100%. File only: ~/.config/pipewire may hold other drop-ins
 link "$repo/pipewire/pipewire-pulse.conf.d/10-mic-agc.conf" \
     "$HOME/.config/pipewire/pipewire-pulse.conf.d/10-mic-agc.conf"
+# wireplumber: Bluetooth headphones stay in A2DP when an app opens the mic. File only
+link "$repo/wireplumber/wireplumber.conf.d/51-mitigate-annoying-profile-switch.conf" \
+    "$HOME/.config/wireplumber/wireplumber.conf.d/51-mitigate-annoying-profile-switch.conf"
 
 # vim: the vimrc and the colorscheme that uses the terminal palette
 link "$repo/vim/vimrc" "$HOME/.vimrc"

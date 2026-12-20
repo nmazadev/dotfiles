@@ -80,6 +80,7 @@ It removes every link into this repo that `install.sh` made (putting back the `*
 | `zsh/` | `zshrc`: oh-my-zsh (robbyrussell, autosuggestions, fast-syntax-highlighting), zoxide as `cd`, pywal colors, git aliases, `EDITOR=vim` |
 | `pacman/` | per-user `makepkg.conf`: AUR packages build on every CPU thread |
 | `pipewire/` | keeps apps with automatic gain control (Discord, Chromium/Electron calls, Steam voice) from changing the mic volume: they push it to 100%, which on Realtek laptop mics (MSI GS66) maxes the boost and makes it hiss and distort. Set it yourself in wiremix (about 30%) |
+| `wireplumber/` | Bluetooth headphones stay in high quality (A2DP) when an app opens the mic, instead of switching to call quality. Hands-free stays enabled, since headphones report their battery over it |
 | `micro/` | micro (for notes): settings and a `cozy` colorscheme from the terminal palette, so it follows the theme like vim |
 | `vim/` | `vimrc` and the `cozy` colorscheme, which follows the terminal palette so vim matches the theme |
 | `fastfetch/` | fastfetch config (OS, host, CPU, both GPUs, RAM, disk, every monitor with refresh rate, battery, uptime, now playing) and logos |
