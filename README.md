@@ -84,7 +84,7 @@ It removes every link into this repo that `install.sh` made (putting back the `*
 | `micro/` | micro (for notes): settings and a `cozy` colorscheme from the terminal palette, so it follows the theme like vim |
 | `vim/` | `vimrc` and the `cozy` colorscheme, which follows the terminal palette so vim matches the theme |
 | `fastfetch/` | fastfetch config (OS, host, CPU, both GPUs, RAM, disk, every monitor with refresh rate, battery, uptime, now playing) and logos |
-| `wlogout/` | logout menu: layout, icons, style |
+| `wlogout/` | power menu: lock, suspend, log out, reboot into the BIOS/UEFI setup, reboot and shut down. Layout, icons, style; suspend locks first, like the idle suspend |
 | `gtk-3.0/`, `gtk-4.0/` | GTK settings and extra styling for pavucontrol, blueman and other GTK apps |
 | `mako/` | notification daemon, colored by pywal |
 | `wallpapers/` | the default wallpaper, copied into `~/wallpapers` by `install-services.sh` |
@@ -157,7 +157,7 @@ Clicks open TUIs in kitty: `btop` for the hardware modules, `wiremix` for audio,
 | `SUPER + Return` | terminal |
 | `SUPER + A` | app launcher |
 | `SUPER + /` | hotkeys menu: every shortcut with its description, searchable (built live from `hypr/binds.lua`) |
-| `SUPER + M` | logout menu |
+| `SUPER + M` | power menu (lock, suspend, log out, BIOS, reboot, shut down) |
 | `SUPER + N` | toggle do not disturb (notifications hidden, still kept) |
 | `SUPER + W` | new wallpaper (and new colors with the pywal theme) |
 | `SUPER + T` / `SUPER + SHIFT + T` | theme menu / next theme |

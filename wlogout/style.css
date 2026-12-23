@@ -32,58 +32,85 @@ button {
 	  outline-style: none;
 }
 
-/* options */ 
+/* options: a 3x2 block of 180x210 tiles in the middle of the screen. The outer
+   columns' margins push their tiles against the middle one; the middle column is
+   then exactly one tile wide */
 #lock {
     background-color: @color1;
     background-image: image(url("icons/lock.png"));
     border-radius: 5px 0px 0px 0px;
-    margin : 100px 0px 0px 550px;
+    margin : 100px 0px 0px 460px;
 }
 
-#reboot {
-    background-color: @color2;
-	  background-image: image(url("icons/reboot.png"));
-	  border-radius: 0px 0px 0px 5px;
-    margin : 0px 0px 100px 550px;
+#suspend {
+    background-color: @color6;
+    background-image: image(url("icons/suspend.png"));
+    border-radius: 0px;
+    margin : 100px 0px 0px 0px;
 }
 
 #logout {
     background-color: @color3;
-	  background-image: image(url("icons/logout.png"));
-	  border-radius: 0px 5px 0px 0px;
-    margin : 100px 550px 0px 0px;
+    background-image: image(url("icons/logout.png"));
+    border-radius: 0px 5px 0px 0px;
+    margin : 100px 460px 0px 0px;
+}
+
+#firmware {
+    background-color: @color5;
+    background-image: image(url("icons/firmware.png"));
+    border-radius: 0px 0px 0px 5px;
+    margin : 0px 0px 100px 460px;
+}
+
+#reboot {
+    background-color: @color2;
+    background-image: image(url("icons/reboot.png"));
+    border-radius: 0px;
+    margin : 0px 0px 100px 0px;
 }
 
 #shutdown {
     background-color: @color4;
-	  background-image: image(url("icons/shutdown.png"));
-	  border-radius: 0px 0px 5px 0px;
-    margin : 0px 550px 100px 0px;
+    background-image: image(url("icons/shutdown.png"));
+    border-radius: 0px 0px 5px 0px;
+    margin : 0px 460px 100px 0px;
 }
 
-/* the selected option (arrow keys, Enter picks it). Hover isn't styled: the mouse
-   doesn't move the selection, so styling both could light up two buttons */
+/* the selected option (arrow keys, Enter picks it) grows outward: the corners on two
+   sides, the middle ones up or down (the column has no room to the sides). Hover
+   isn't styled: the mouse doesn't move the selection, so styling both could light
+   up two buttons */
 button:focus {
     background-size: 25%;
 }
 
 button:focus#lock {
     border-radius: 10px 10px 0px 10px;
-    margin : 80px 0px 0px 530px;
+    margin : 80px 0px 0px 440px;
 }
 
-button:focus#reboot {
-    border-radius: 10px 0px 10px 10px;
-    margin : 0px 0px 80px 530px;
+button:focus#suspend {
+    border-radius: 10px 10px 0px 0px;
+    margin : 80px 0px 0px 0px;
 }
 
 button:focus#logout {
     border-radius: 10px 10px 10px 0px;
-    margin : 80px 530px 0px 0px;
+    margin : 80px 440px 0px 0px;
+}
+
+button:focus#firmware {
+    border-radius: 10px 0px 10px 10px;
+    margin : 0px 0px 80px 440px;
+}
+
+button:focus#reboot {
+    border-radius: 0px 0px 10px 10px;
+    margin : 0px 0px 80px 0px;
 }
 
 button:focus#shutdown {
     border-radius: 0px 10px 10px 10px;
-    margin: 0px 530px 80px 0px;
+    margin : 0px 440px 80px 0px;
 }
-

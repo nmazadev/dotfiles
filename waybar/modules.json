@@ -299,7 +299,7 @@
 	// power menu
 	"custom/exit": {
 		"format": "",
-		"on-click": "wlogout -b 2",
+		"on-click": "wlogout -b 3",
 		"tooltip": false		
 	},
 }

@@ -4,6 +4,16 @@
     "keybind" : "l"
 }
 {
+    "label" : "firmware",
+    "action" : "systemctl reboot --firmware-setup",
+    "keybind" : "f"
+}
+{
+    "label" : "suspend",
+    "action" : "systemctl suspend",
+    "keybind" : "u"
+}
+{
     "label" : "reboot",
     "action" : "systemctl reboot",
     "keybind" : "r"
